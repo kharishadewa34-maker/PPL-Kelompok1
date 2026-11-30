@@ -10,6 +10,7 @@
     <main class="container py-5">
         <h1>Sistem Informasi Manajemen Kos</h1>
         <p class="text-body-secondary">Proyek awal Kelompok 1</p>
+        <a href="{{ route('login') }}" class="btn btn-primary">Masuk</a>
     </main>
 </body>
 </html>
