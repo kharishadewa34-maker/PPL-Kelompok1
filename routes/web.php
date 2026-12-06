@@ -12,8 +12,12 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
-    Route::view('/admin', 'dashboard', ['title' => 'Admin'])
+    Route::view('/admin', 'dashboard', [
+        'title' => 'Admin',
+    ])
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
-    Route::view('/penghuni', 'dashboard', ['title' => 'Penghuni'])
+    Route::view('/penghuni', 'dashboard', [
+        'title' => 'Penghuni',
+    ])
         ->middleware(EnsureUserRole::class.':penghuni')->name('penghuni.dashboard');
 });

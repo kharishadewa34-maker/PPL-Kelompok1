@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'SIM Kos',
+    'demo' => false,
+    'logo' => 'SIM Kos',
+    'logo_img' => false,
+    'sidebar_docs_url' => null,
+    'color_mode_toggle' => false,
+    'sidebar_theme' => 'light',
+    'footer_left' => 'Sistem Informasi Manajemen Kos',
+    'footer_right' => '',
+    'menu' => [
+        ['text' => 'Dashboard', 'route' => 'dashboard', 'active' => ['admin', 'penghuni'], 'icon' => 'bi bi-speedometer2'],
+        ['text' => 'Kamar', 'icon' => 'bi bi-door-open', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Data Penghuni', 'icon' => 'bi bi-people', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Fasilitas', 'icon' => 'bi bi-building', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Tagihan Bulanan', 'icon' => 'bi bi-receipt', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Verifikasi Pembayaran', 'icon' => 'bi bi-credit-card', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Keluhan', 'icon' => 'bi bi-chat-left-text', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Laporan Kos', 'icon' => 'bi bi-bar-chart', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Tagihan Saya', 'icon' => 'bi bi-receipt', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
+        ['text' => 'Pembayaran Saya', 'icon' => 'bi bi-credit-card', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
+        ['text' => 'Keluhan Saya', 'icon' => 'bi bi-chat-left-text', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
+    ],
+];

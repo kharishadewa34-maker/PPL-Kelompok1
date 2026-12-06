@@ -34,7 +34,7 @@ class AuthenticationTest extends TestCase
 
         $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect(route('dashboard'));
         $this->get('/dashboard')->assertRedirect(route('admin.dashboard'));
-        $this->get('/admin')->assertOk();
+        $this->get('/admin')->assertOk()->assertSee('Verifikasi Pembayaran')->assertDontSee('Pembayaran Saya');
         $this->assertAuthenticatedAs($user);
     }
 
@@ -44,7 +44,7 @@ class AuthenticationTest extends TestCase
 
         $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect(route('dashboard'));
         $this->get('/dashboard')->assertRedirect(route('penghuni.dashboard'));
-        $this->get('/penghuni')->assertOk();
+        $this->get('/penghuni')->assertOk()->assertSee('Pembayaran Saya')->assertDontSee('Verifikasi Pembayaran');
         $this->assertAuthenticatedAs($user);
     }
 
