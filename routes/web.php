@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ComplaintController;
 use App\Http\Middleware\EnsureUserRole;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +17,8 @@ Route::middleware('auth')->group(function (): void {
         'title' => 'Admin',
     ])
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
+    Route::get('/admin/keluhan', [ComplaintController::class, 'index'])
+        ->middleware(EnsureUserRole::class.':admin')->name('admin.complaints.index');
     Route::view('/penghuni', 'dashboard', [
         'title' => 'Penghuni',
     ])
