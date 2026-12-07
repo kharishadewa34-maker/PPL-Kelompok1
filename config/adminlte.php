@@ -12,7 +12,7 @@ return [
     'footer_right' => '',
     'menu' => [
         ['text' => 'Dashboard', 'route' => 'dashboard', 'active' => ['admin', 'penghuni'], 'icon' => 'bi bi-speedometer2'],
-        ['text' => 'Kamar', 'icon' => 'bi bi-door-open', 'can' => 'view-role-menu', 'can_params' => ['admin']],
+        ['text' => 'Kamar', 'route' => 'admin.rooms.index', 'icon' => 'bi bi-door-open', 'can' => 'view-role-menu', 'can_params' => ['admin']],
         ['text' => 'Data Penghuni', 'icon' => 'bi bi-people', 'can' => 'view-role-menu', 'can_params' => ['admin']],
         ['text' => 'Fasilitas', 'icon' => 'bi bi-building', 'can' => 'view-role-menu', 'can_params' => ['admin']],
         ['text' => 'Tagihan Bulanan', 'icon' => 'bi bi-receipt', 'can' => 'view-role-menu', 'can_params' => ['admin']],
