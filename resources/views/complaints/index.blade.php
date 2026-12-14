@@ -14,6 +14,7 @@
                         <th scope="col" class="w-50">Keluhan</th>
                         <th scope="col">Tanggal</th>
                         <th scope="col">Status</th>
+                        <th scope="col" class="text-end pe-3">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -23,24 +24,15 @@
                             <td>{{ $complaint->description }}</td>
                             <td class="text-nowrap">{{ $complaint->created_at?->format('d/m/Y') ?? '–' }}</td>
                             <td>
-                                @switch($complaint->status)
-                                    @case('diajukan')
-                                        <span class="badge text-bg-secondary">Diajukan</span>
-                                        @break
-                                    @case('diproses')
-                                        <span class="badge text-bg-warning">Diproses</span>
-                                        @break
-                                    @case('selesai')
-                                        <span class="badge text-bg-success">Selesai</span>
-                                        @break
-                                    @default
-                                        <span class="badge text-bg-secondary">{{ $complaint->status }}</span>
-                                @endswitch
+                                @include('complaints.status')
+                            </td>
+                            <td class="text-end pe-3">
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.complaints.show', $complaint) }}">Detail</a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="py-4 text-center text-body-secondary">Belum ada keluhan.</td>
+                            <td colspan="5" class="py-4 text-center text-body-secondary">Belum ada keluhan.</td>
                         </tr>
                     @endforelse
                 </tbody>

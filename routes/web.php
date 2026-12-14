@@ -17,8 +17,11 @@ Route::middleware('auth')->group(function (): void {
         'title' => 'Admin',
     ])
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
-    Route::get('/admin/keluhan', [ComplaintController::class, 'index'])
-        ->middleware(EnsureUserRole::class.':admin')->name('admin.complaints.index');
+    Route::prefix('admin/keluhan')->name('admin.complaints.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
+        Route::get('/', [ComplaintController::class, 'index'])->name('index');
+        Route::get('/{complaint}', [ComplaintController::class, 'show'])->name('show');
+        Route::patch('/{complaint}/status', [ComplaintController::class, 'updateStatus'])->name('status.update');
+    });
     Route::view('/penghuni', 'dashboard', [
         'title' => 'Penghuni',
     ])
