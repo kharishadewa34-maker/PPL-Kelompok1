@@ -17,8 +17,12 @@ Route::middleware('auth')->group(function (): void {
         'title' => 'Admin',
     ])
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
-    Route::get('/admin/penghuni', [TenantController::class, 'index'])
-        ->middleware(EnsureUserRole::class.':admin')->name('admin.tenants.index');
+    Route::prefix('admin')->name('admin.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
+        Route::resource('penghuni', TenantController::class)
+            ->parameters(['penghuni' => 'tenant'])
+            ->names('tenants')
+            ->only(['index', 'create', 'store', 'edit', 'update']);
+    });
     Route::view('/penghuni', 'dashboard', [
         'title' => 'Penghuni',
     ])
