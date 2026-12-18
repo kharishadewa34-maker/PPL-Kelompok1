@@ -1,10 +1,18 @@
 @extends('adminlte::page', ['title' => 'Kamar - SIM Kos'])
 
 @section('content_header')
-    <h1 class="h3 mb-0">Kamar</h1>
+    <div class="d-flex align-items-center justify-content-between gap-2">
+        <h1 class="h3 mb-0">Kamar</h1>
+        <a class="btn btn-primary" href="{{ route('admin.rooms.create') }}">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah Kamar
+        </a>
+    </div>
 @endsection
 
 @section('content')
+    @if (session('status'))
+        <div class="alert alert-success" role="status">{{ session('status') }}</div>
+    @endif
     <x-adminlte-card title="Daftar Kamar" body-class="p-0">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0" aria-label="Daftar kamar kos">
@@ -13,6 +21,7 @@
                         <th scope="col" class="ps-3">Nomor kamar</th>
                         <th scope="col" class="text-end">Tarif bulanan</th>
                         <th scope="col" class="ps-3">Status</th>
+                        <th scope="col" class="text-end pe-3">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -27,10 +36,13 @@
                                     <span class="badge text-bg-secondary">Tidak tersedia</span>
                                 @endif
                             </td>
+                            <td class="text-end pe-3">
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.rooms.edit', $room) }}" aria-label="Edit kamar {{ $room->number }}">Edit</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" class="py-4 text-center text-body-secondary">Belum ada data kamar.</td>
+                            <td colspan="4" class="py-4 text-center text-body-secondary">Belum ada data kamar.</td>
                         </tr>
                     @endforelse
                 </tbody>

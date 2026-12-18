@@ -17,8 +17,12 @@ Route::middleware('auth')->group(function (): void {
         'title' => 'Admin',
     ])
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
-    Route::get('/admin/kamar', [RoomController::class, 'index'])
-        ->middleware(EnsureUserRole::class.':admin')->name('admin.rooms.index');
+    Route::prefix('admin')->name('admin.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
+        Route::resource('kamar', RoomController::class)
+            ->parameters(['kamar' => 'room'])
+            ->names('rooms')
+            ->only(['index', 'create', 'store', 'edit', 'update']);
+    });
     Route::view('/penghuni', 'dashboard', [
         'title' => 'Penghuni',
     ])
