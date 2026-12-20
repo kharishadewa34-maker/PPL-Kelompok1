@@ -21,6 +21,6 @@ return [
         ['text' => 'Laporan Kos', 'icon' => 'bi bi-bar-chart', 'can' => 'view-role-menu', 'can_params' => ['admin']],
         ['text' => 'Tagihan Saya', 'icon' => 'bi bi-receipt', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
         ['text' => 'Pembayaran Saya', 'icon' => 'bi bi-credit-card', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
-        ['text' => 'Keluhan Saya', 'icon' => 'bi bi-chat-left-text', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
+        ['text' => 'Keluhan Saya', 'route' => 'penghuni.complaints.index', 'active' => ['penghuni/keluhan', 'penghuni/keluhan/*'], 'icon' => 'bi bi-chat-left-text', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
     ],
 ];
