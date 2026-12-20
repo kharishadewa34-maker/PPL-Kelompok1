@@ -15,9 +15,7 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
-    Route::view('/admin', 'dashboard', [
-        'title' => 'Admin',
-    ])
+    Route::get('/admin', \App\Http\Controllers\DashboardController::class)
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
     Route::prefix('admin/keluhan')->name('admin.complaints.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
         Route::get('/', [ComplaintController::class, 'index'])->name('index');
