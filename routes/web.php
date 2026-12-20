@@ -31,6 +31,13 @@ Route::middleware('auth')->group(function (): void {
             ->parameters(['penghuni' => 'tenant'])
             ->names('tenants')
             ->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::prefix('penghuni/{tenant}/masa-sewa')->name('tenants.leases.')->controller(\App\Http\Controllers\LeaseController::class)->scopeBindings()->group(function (): void {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{lease}/edit', 'edit')->name('edit');
+            Route::patch('/{lease}', 'update')->name('update');
+        });
     });
     Route::view('/penghuni', 'dashboard', [
         'title' => 'Penghuni',

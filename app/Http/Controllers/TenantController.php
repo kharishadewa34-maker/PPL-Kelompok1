@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SaveTenantRequest;
 use App\Models\Tenant;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -12,7 +13,7 @@ class TenantController extends Controller
     public function index(): View
     {
         return view('tenants.index', [
-            'tenants' => Tenant::query()->orderBy('name')->orderBy('id')->simplePaginate(20, ['id', 'name', 'contact']),
+            'tenants' => Tenant::query()->with(['leases' => fn (HasMany $query) => $query->activeOn(today()->toDateString())->with('room')])->orderBy('name')->orderBy('id')->simplePaginate(20, ['id', 'name', 'contact']),
         ]);
     }
 

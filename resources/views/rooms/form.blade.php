@@ -20,7 +20,7 @@
 
                     <x-adminlte-input name="number" label="Nomor kamar" :value="$room?->number" maxlength="30" required />
                     <x-adminlte-input name="monthly_rate" type="number" label="Tarif bulanan (Rp)" :value="$room?->monthly_rate" min="0" max="4294967295" step="1" required />
-                    <x-adminlte-select name="is_available" label="Status" required>
+                    <x-adminlte-select name="is_available" label="Status ketersediaan manual" required>
                         @php($availability = (string) old('is_available', ($room?->is_available ?? true) ? 1 : 0))
                         <option value="1" @selected($availability === '1')>Tersedia</option>
                         <option value="0" @selected($availability === '0')>Tidak tersedia</option>
