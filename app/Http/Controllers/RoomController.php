@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\SaveRoomRequest;
+use App\Models\Room;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+
+class RoomController extends Controller
+{
+    public function index(): View
+    {
+        return view('rooms.index', [
+            'rooms' => Room::query()->orderBy('number')->simplePaginate(20),
+        ]);
+    }
+
+    public function create(): View
+    {
+        return view('rooms.form', ['room' => null]);
+    }
+
+    public function store(SaveRoomRequest $request): RedirectResponse
+    {
+        Room::query()->create($request->validated());
+
+        return to_route('admin.rooms.index')->with('status', 'Kamar berhasil ditambahkan.');
+    }
+
+    public function edit(Room $room): View
+    {
+        return view('rooms.form', ['room' => $room]);
+    }
+
+    public function update(SaveRoomRequest $request, Room $room): RedirectResponse
+    {
+        $room->update($request->validated());
+
+        return to_route('admin.rooms.index')->with('status', 'Kamar berhasil diperbarui.');
+    }
+}
