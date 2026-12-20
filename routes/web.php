@@ -36,4 +36,10 @@ Route::middleware('auth')->group(function (): void {
         'title' => 'Penghuni',
     ])
         ->middleware(EnsureUserRole::class.':penghuni')->name('penghuni.dashboard');
+    Route::prefix('penghuni/keluhan')->name('penghuni.complaints.')->middleware(EnsureUserRole::class.':penghuni')->controller(\App\Http\Controllers\TenantComplaintController::class)->group(function (): void {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{complaint}', 'show')->whereNumber('complaint')->name('show');
+    });
 });
