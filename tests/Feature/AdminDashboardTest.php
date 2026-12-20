@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Complaint;
+use App\Models\Lease;
 use App\Models\Room;
 use App\Models\Tenant;
 use App\Models\User;
@@ -35,6 +36,24 @@ class AdminDashboardTest extends TestCase
 
         $this->get(route('admin.dashboard'))->assertOk()
             ->assertSeeInOrder(['Total Kamar', '>3</span>', 'Kamar Tersedia', '>2</span>', 'Total Penghuni', '>2</span>', 'Keluhan Belum Selesai', '>1</span>'], false);
+    }
+
+    public function test_available_room_count_excludes_active_leases(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $occupied = Room::factory()->create(['is_available' => true]);
+        $future = Room::factory()->create(['is_available' => true]);
+        Lease::factory()->for($occupied)->create([
+            'starts_on' => today()->subDay(),
+            'ends_on' => today(),
+        ]);
+        Lease::factory()->for($future)->create([
+            'starts_on' => today()->addDay(),
+            'ends_on' => today()->addMonth(),
+        ]);
+
+        $this->get(route('admin.dashboard'))->assertOk()
+            ->assertSeeInOrder(['Total Kamar', '>2</span>', 'Kamar Tersedia', '>1</span>'], false);
     }
 
     public function test_empty_dashboard_displays_zero_for_each_summary(): void

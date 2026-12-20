@@ -17,6 +17,7 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::get('/admin', \App\Http\Controllers\DashboardController::class)
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
+    Route::get('/admin/tagihan', [\App\Http\Controllers\BillController::class, 'index'])->middleware(EnsureUserRole::class.':admin')->name('admin.bills.index');
     Route::prefix('admin/keluhan')->name('admin.complaints.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
         Route::get('/', [ComplaintController::class, 'index'])->name('index');
         Route::get('/{complaint}', [ComplaintController::class, 'show'])->name('show');
