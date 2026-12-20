@@ -30,7 +30,9 @@
                             <th scope="row" class="ps-3 fw-semibold">{{ $room->number }}</th>
                             <td class="text-end text-nowrap">Rp {{ number_format($room->monthly_rate, 0, ',', '.') }}</td>
                             <td class="ps-3">
-                                @if ($room->is_available)
+                                @if ($room->has_active_lease)
+                                    <span class="badge text-bg-warning">Terisi</span>
+                                @elseif ($room->is_available)
                                     <span class="badge text-bg-success">Tersedia</span>
                                 @else
                                     <span class="badge text-bg-secondary">Tidak tersedia</span>

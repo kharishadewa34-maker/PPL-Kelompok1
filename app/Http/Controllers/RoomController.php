@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SaveRoomRequest;
 use App\Models\Room;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -12,7 +13,7 @@ class RoomController extends Controller
     public function index(): View
     {
         return view('rooms.index', [
-            'rooms' => Room::query()->orderBy('number')->simplePaginate(20),
+            'rooms' => Room::query()->withExists(['leases as has_active_lease' => fn (Builder $query) => $query->activeOn(today()->toDateString())])->orderBy('number')->simplePaginate(20),
         ]);
     }
 
