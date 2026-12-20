@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\TenantController;
 use App\Http\Middleware\EnsureUserRole;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,10 @@ Route::middleware('auth')->group(function (): void {
         Route::resource('kamar', RoomController::class)
             ->parameters(['kamar' => 'room'])
             ->names('rooms')
+            ->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::resource('penghuni', TenantController::class)
+            ->parameters(['penghuni' => 'tenant'])
+            ->names('tenants')
             ->only(['index', 'create', 'store', 'edit', 'update']);
     });
     Route::view('/penghuni', 'dashboard', [
