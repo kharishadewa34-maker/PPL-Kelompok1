@@ -19,7 +19,7 @@ return [
         ['text' => 'Verifikasi Pembayaran', 'icon' => 'bi bi-credit-card', 'can' => 'view-role-menu', 'can_params' => ['admin']],
         ['text' => 'Keluhan', 'route' => 'admin.complaints.index', 'active' => ['admin/keluhan', 'admin/keluhan/*'], 'icon' => 'bi bi-chat-left-text', 'can' => 'view-role-menu', 'can_params' => ['admin']],
         ['text' => 'Laporan Kos', 'icon' => 'bi bi-bar-chart', 'can' => 'view-role-menu', 'can_params' => ['admin']],
-        ['text' => 'Tagihan Saya', 'icon' => 'bi bi-receipt', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
+        ['text' => 'Tagihan Saya', 'route' => 'penghuni.bills.index', 'active' => ['penghuni/tagihan'], 'icon' => 'bi bi-receipt', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
         ['text' => 'Pembayaran Saya', 'icon' => 'bi bi-credit-card', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
         ['text' => 'Keluhan Saya', 'route' => 'penghuni.complaints.index', 'active' => ['penghuni/keluhan', 'penghuni/keluhan/*'], 'icon' => 'bi bi-chat-left-text', 'can' => 'view-role-menu', 'can_params' => ['penghuni']],
     ],

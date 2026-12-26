@@ -5,26 +5,29 @@
 @endsection
 
 @section('content')
+    @if (session('success'))
+        <div class="alert alert-success" role="status">{{ session('success') }}</div>
+    @endif
     <x-adminlte-card title="Daftar Tagihan" body-class="p-0">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0" aria-label="Daftar tagihan bulanan">
                 <thead class="table-light">
                     <tr>
-                        <th scope="col" class="ps-3">Penghuni</th>
-                        <th scope="col">Kamar</th>
-                        <th scope="col">Periode</th>
-                        <th scope="col" class="text-end">Jumlah tagihan</th>
-                        <th scope="col" class="pe-3">Status</th>
+                        <th scope="col" class="px-3">Penghuni</th>
+                        <th scope="col" class="px-3">Kamar</th>
+                        <th scope="col" class="px-3">Periode</th>
+                        <th scope="col" class="px-3 text-end">Jumlah tagihan</th>
+                        <th scope="col" class="px-3">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($bills as $bill)
                         <tr>
-                            <th scope="row" class="ps-3 fw-semibold">{{ $bill->lease->tenant->name }}</th>
-                            <td>{{ $bill->lease->room->number }}</td>
-                            <td>{{ $bill->period->locale('id')->translatedFormat('F Y') }}</td>
-                            <td class="text-end text-nowrap">Rp {{ number_format($bill->amount, 0, ',', '.') }}</td>
-                            <td class="pe-3">
+                            <th scope="row" class="px-3 fw-semibold">{{ $bill->lease->tenant->name }}</th>
+                            <td class="px-3">{{ $bill->lease->room->number }}</td>
+                            <td class="px-3">{{ $bill->period->locale('id')->translatedFormat('F Y') }}</td>
+                            <td class="px-3 text-end text-nowrap">Rp {{ number_format($bill->amount, 0, ',', '.') }}</td>
+                            <td class="px-3">
                                 @if ($bill->status === 'lunas')
                                     <span class="badge text-bg-success">Lunas</span>
                                 @else
