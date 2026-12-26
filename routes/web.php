@@ -8,6 +8,7 @@ use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\LeaseController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TenantAccountController;
+use App\Http\Controllers\TenantBillController;
 use App\Http\Controllers\TenantComplaintController;
 use App\Http\Controllers\TenantController;
 use App\Http\Middleware\EnsureUserRole;
@@ -24,6 +25,10 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/admin', DashboardController::class)
         ->middleware(EnsureUserRole::class.':admin')->name('admin.dashboard');
     Route::get('/admin/tagihan', [BillController::class, 'index'])->middleware(EnsureUserRole::class.':admin')->name('admin.bills.index');
+    Route::middleware(EnsureUserRole::class.':admin')->prefix('admin/tagihan')->name('admin.bills.')->group(function (): void {
+        Route::get('/masa-sewa/{lease}/buat', [BillController::class, 'create'])->name('create');
+        Route::post('/masa-sewa/{lease}', [BillController::class, 'store'])->name('store');
+    });
     Route::prefix('admin/keluhan')->name('admin.complaints.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
         Route::get('/', [ComplaintController::class, 'index'])->name('index');
         Route::get('/{complaint}', [ComplaintController::class, 'show'])->name('show');
@@ -56,6 +61,10 @@ Route::middleware('auth')->group(function (): void {
         'title' => 'Penghuni',
     ])
         ->middleware(EnsureUserRole::class.':penghuni')->name('penghuni.dashboard');
+    Route::get('/penghuni/tagihan/{bill}', [TenantBillController::class, 'show'])
+        ->middleware(EnsureUserRole::class.':penghuni')->name('penghuni.bills.show');
+    Route::get('/penghuni/tagihan', [TenantBillController::class, 'index'])
+        ->middleware(EnsureUserRole::class.':penghuni')->name('penghuni.bills.index');
     Route::prefix('penghuni/keluhan')->name('penghuni.complaints.')->middleware(EnsureUserRole::class.':penghuni')->controller(TenantComplaintController::class)->group(function (): void {
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
