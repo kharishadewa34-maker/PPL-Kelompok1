@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SaveFacilityRequest;
 use App\Models\Facility;
+use Illuminate\Database\ForeignKeyConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -38,5 +39,18 @@ class FacilityController extends Controller
         $facility->update($request->validated());
 
         return to_route('admin.facilities.index')->with('status', 'Fasilitas berhasil diperbarui.');
+    }
+
+    public function destroy(Facility $facility): RedirectResponse
+    {
+        $redirect = to_route('admin.facilities.index');
+
+        try {
+            $facility->delete();
+        } catch (ForeignKeyConstraintViolationException) {
+            return $redirect->withErrors(['delete' => 'Fasilitas masih terhubung dengan data lain.']);
+        }
+
+        return $redirect->with('status', 'Fasilitas berhasil dihapus.');
     }
 }

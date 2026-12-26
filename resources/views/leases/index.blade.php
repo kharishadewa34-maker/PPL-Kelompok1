@@ -22,22 +22,22 @@
             <table class="table table-hover align-middle mb-0" aria-label="Riwayat masa sewa">
                 <thead class="table-light">
                     <tr>
-                        <th scope="col" class="ps-3">Kamar</th>
-                        <th scope="col">Tanggal mulai</th>
-                        <th scope="col">Tanggal akhir</th>
-                        <th scope="col" class="text-end">Tarif bulanan</th>
-                        <th scope="col">Status</th>
-                        <th scope="col" class="text-end pe-3">Aksi</th>
+                        <th scope="col" class="px-3">Kamar</th>
+                        <th scope="col" class="px-3">Tanggal mulai</th>
+                        <th scope="col" class="px-3">Tanggal akhir</th>
+                        <th scope="col" class="px-3 text-end">Tarif bulanan</th>
+                        <th scope="col" class="px-3">Status</th>
+                        <th scope="col" class="px-3 text-end ">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($leases as $lease)
                         <tr>
-                            <th scope="row" class="ps-3">{{ $lease->room->number }}</th>
-                            <td class="text-nowrap">{{ $lease->starts_on->format('d/m/Y') }}</td>
-                            <td class="text-nowrap">{{ $lease->ends_on->format('d/m/Y') }}</td>
-                            <td class="text-end text-nowrap">Rp {{ number_format($lease->monthly_rate, 0, ',', '.') }}</td>
-                            <td>
+                            <th scope="row" class="px-3">{{ $lease->room->number }}</th>
+                            <td class="px-3 text-nowrap">{{ $lease->starts_on->format('d/m/Y') }}</td>
+                            <td class="px-3 text-nowrap">{{ $lease->ends_on->format('d/m/Y') }}</td>
+                            <td class="px-3 text-end text-nowrap">Rp {{ number_format($lease->monthly_rate, 0, ',', '.') }}</td>
+                            <td class="px-3">
                                 @if ($lease->starts_on->isFuture() && ! $lease->starts_on->isToday())
                                     <span class="badge text-bg-info">Akan datang</span>
                                 @elseif ($lease->ends_on->lt(today()))
@@ -46,8 +46,9 @@
                                     <span class="badge text-bg-success">Aktif</span>
                                 @endif
                             </td>
-                            <td class="text-end pe-3">
+                            <td class="px-3 text-end ">
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.tenants.leases.edit', [$tenant, $lease]) }}">Edit</a>
+                                <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.bills.create', $lease) }}">Buat Tagihan</a>
                             </td>
                         </tr>
                     @empty

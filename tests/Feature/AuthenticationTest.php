@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Tests\TestCase;
@@ -38,9 +39,17 @@ class AuthenticationTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
-    public function test_penghuni_can_login_and_reach_penghuni_page(): void
+    public function test_penghuni_without_profile_cannot_access_tenant_features(): void
     {
         $user = User::factory()->create(['role' => 'penghuni']);
+
+        $this->actingAs($user)->get(route('penghuni.dashboard'))->assertForbidden()->assertSee('Akun belum terhubung');
+        $this->get(route('penghuni.complaints.create'))->assertForbidden();
+    }
+
+    public function test_penghuni_can_login_and_reach_penghuni_page(): void
+    {
+        $user = User::factory()->has(Tenant::factory())->create(['role' => 'penghuni']);
 
         $this->post('/login', ['email' => $user->email, 'password' => 'password'])->assertRedirect(route('dashboard'));
         $this->get('/dashboard')->assertRedirect(route('penghuni.dashboard'));
