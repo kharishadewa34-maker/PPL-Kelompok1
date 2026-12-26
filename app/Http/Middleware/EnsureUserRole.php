@@ -10,7 +10,9 @@ class EnsureUserRole
 {
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        abort_unless($request->user()?->role === $role, 403);
+        $user = $request->user();
+        abort_unless($user?->role === $role, 403);
+        abort_if($role === 'penghuni' && ! $user->tenant()->exists(), 403, 'Akun belum terhubung dengan data penghuni. Hubungi admin kos.');
 
         return $next($request);
     }

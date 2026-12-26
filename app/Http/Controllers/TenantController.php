@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SaveTenantRequest;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\ForeignKeyConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -39,5 +40,22 @@ class TenantController extends Controller
         $tenant->update($request->validated());
 
         return to_route('admin.tenants.index')->with('success', 'Data penghuni berhasil diperbarui.');
+    }
+
+    public function destroy(Tenant $tenant): RedirectResponse
+    {
+        $redirect = to_route('admin.tenants.index');
+
+        if ($tenant->user_id !== null) {
+            return $redirect->withErrors(['delete' => 'Penghuni masih terhubung dengan akun.']);
+        }
+
+        try {
+            $tenant->delete();
+        } catch (ForeignKeyConstraintViolationException) {
+            return $redirect->withErrors(['delete' => 'Penghuni masih terhubung dengan data lain.']);
+        }
+
+        return $redirect->with('success', 'Penghuni berhasil dihapus.');
     }
 }

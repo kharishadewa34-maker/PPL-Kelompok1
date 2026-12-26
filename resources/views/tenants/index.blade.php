@@ -8,6 +8,10 @@
 @endsection
 
 @section('content')
+    @error('delete')
+        <div class="alert alert-danger" role="alert">{{ $message }}</div>
+    @enderror
+
     @if (session('success'))
         <div class="alert alert-success" role="status">{{ session('success') }}</div>
     @endif
@@ -17,20 +21,26 @@
             <table class="table table-hover align-middle mb-0" aria-label="Daftar penghuni kos">
                 <thead class="table-light">
                     <tr>
-                        <th scope="col" class="ps-3">Nama</th>
-                        <th scope="col">Kontak</th>
-                        <th scope="col">Kamar aktif</th>
-                        <th scope="col" class="text-end pe-3">Aksi</th>
+                        <th scope="col" class="px-3">Nama</th>
+                        <th scope="col" class="px-3">Kontak</th>
+                        <th scope="col" class="px-3">Kamar aktif</th>
+                        <th scope="col" class="px-3 text-end ">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($tenants as $tenant)
                         <tr>
-                            <th scope="row" class="ps-3 fw-semibold">{{ $tenant->name }}</th>
-                            <td>{{ $tenant->contact ?? 'Belum dicatat' }}</td>
-                            <td>{{ $tenant->leases->first()?->room->number ?? '-' }}</td>
-                            <td class="text-end pe-3">
+                            <th scope="row" class="px-3 fw-semibold">{{ $tenant->name }}</th>
+                            <td class="px-3">{{ $tenant->contact ?? 'Belum dicatat' }}</td>
+                            <td class="px-3">{{ $tenant->leases->first()?->room->number ?? '-' }}</td>
+                            <td class="px-3 text-end ">
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.tenants.edit', $tenant) }}" aria-label="Edit {{ $tenant->name }}">Edit</a>
+                                <form class="d-inline" method="POST" action="{{ route('admin.tenants.destroy', $tenant) }}" onsubmit="return confirm('Hapus data ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                                </form>
+                                <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.tenants.account.create', $tenant) }}">Akun</a>
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.tenants.leases.index', $tenant) }}">Masa Sewa</a>
                             </td>
                         </tr>

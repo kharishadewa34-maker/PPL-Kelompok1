@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SaveRoomRequest;
 use App\Models\Room;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\ForeignKeyConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -39,5 +40,18 @@ class RoomController extends Controller
         $room->update($request->validated());
 
         return to_route('admin.rooms.index')->with('status', 'Kamar berhasil diperbarui.');
+    }
+
+    public function destroy(Room $room): RedirectResponse
+    {
+        $redirect = to_route('admin.rooms.index');
+
+        try {
+            $room->delete();
+        } catch (ForeignKeyConstraintViolationException) {
+            return $redirect->withErrors(['delete' => 'Kamar masih terhubung dengan data lain.']);
+        }
+
+        return $redirect->with('status', 'Kamar berhasil dihapus.');
     }
 }

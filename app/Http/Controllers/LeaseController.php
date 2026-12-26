@@ -7,6 +7,7 @@ use App\Models\Lease;
 use App\Models\Room;
 use App\Models\Tenant;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -62,6 +63,15 @@ class LeaseController extends Controller
             $tenant = Tenant::query()->lockForUpdate()->findOrFail($tenant->id);
             if ($lease) {
                 $lease = $tenant->leases()->lockForUpdate()->findOrFail($lease->id);
+                if ($lease->room_id !== (int) $data['room_id'] && $lease->bills()->exists()) {
+                    throw ValidationException::withMessages(['room_id' => 'Kamar tidak dapat diganti karena masa sewa sudah memiliki tagihan.']);
+                }
+
+                $firstMonth = Carbon::parse($data['starts_on'])->startOfMonth()->toDateString();
+                $lastMonth = Carbon::parse($data['ends_on'])->startOfMonth()->toDateString();
+                if ($lease->bills()->where(fn ($query) => $query->whereDate('period', '<', $firstMonth)->orWhereDate('period', '>', $lastMonth))->exists()) {
+                    throw ValidationException::withMessages(['starts_on' => 'Periode baru harus tetap mencakup bulan tagihan yang sudah tercatat.']);
+                }
             }
             $room = Room::query()->lockForUpdate()->findOrFail($data['room_id']);
 

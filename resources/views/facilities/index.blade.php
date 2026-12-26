@@ -10,6 +10,10 @@
 @endsection
 
 @section('content')
+    @error('delete')
+        <div class="alert alert-danger" role="alert">{{ $message }}</div>
+    @enderror
+
     @if (session('status'))
         <div class="alert alert-success" role="status">{{ session('status') }}</div>
     @endif
@@ -18,18 +22,23 @@
             <table class="table table-hover align-middle mb-0" aria-label="Daftar fasilitas umum kos">
                 <thead class="table-light">
                     <tr>
-                        <th scope="col" class="ps-3">Nama fasilitas</th>
-                        <th scope="col">Deskripsi</th>
-                        <th scope="col" class="text-end pe-3">Aksi</th>
+                        <th scope="col" class="px-3">Nama fasilitas</th>
+                        <th scope="col" class="px-3">Deskripsi</th>
+                        <th scope="col" class="px-3 text-end ">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($facilities as $facility)
                         <tr>
-                            <th scope="row" class="ps-3 fw-semibold">{{ $facility->name }}</th>
-                            <td class="text-break">{{ $facility->description ?? '-' }}</td>
-                            <td class="text-end pe-3">
+                            <th scope="row" class="px-3 fw-semibold">{{ $facility->name }}</th>
+                            <td class="px-3 text-break">{{ $facility->description ?? '-' }}</td>
+                            <td class="px-3 text-end ">
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.facilities.edit', $facility) }}" aria-label="Edit fasilitas {{ $facility->name }}">Edit</a>
+                                <form class="d-inline" method="POST" action="{{ route('admin.facilities.destroy', $facility) }}" onsubmit="return confirm('Hapus data ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

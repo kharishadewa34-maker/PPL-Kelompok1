@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Bill;
 use App\Models\Lease;
 use App\Models\Room;
 use App\Models\Tenant;
@@ -60,6 +61,24 @@ class LeaseManagementTest extends TestCase
             'room_id' => $lease->room_id, 'starts_on' => '2027-01-01', 'ends_on' => '2027-01-31',
         ])->assertRedirect(route('admin.tenants.leases.index', $otherTenant));
         $this->assertDatabaseCount('leases', 2);
+    }
+
+    public function test_lease_edits_preserve_room_and_month_of_existing_bills(): void
+    {
+        $lease = Lease::factory()->create(['starts_on' => '2026-12-01', 'ends_on' => '2027-01-31']);
+        $room = Room::factory()->create();
+        Bill::factory()->for($lease)->create(['period' => '2026-12-01']);
+        $url = route('admin.tenants.leases.update', [$lease->tenant, $lease]);
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+
+        $this->patch($url, ['room_id' => $room->id, 'starts_on' => '2026-12-01', 'ends_on' => '2027-01-31'])
+            ->assertSessionHasErrors('room_id');
+        $this->patch($url, ['room_id' => $lease->room_id, 'starts_on' => '2027-01-01', 'ends_on' => '2027-01-31'])
+            ->assertSessionHasErrors('starts_on');
+        $this->assertSame('2026-12-01', $lease->refresh()->starts_on->toDateString());
+        $this->patch($url, ['room_id' => $lease->room_id, 'starts_on' => '2026-12-15', 'ends_on' => '2027-02-15'])
+            ->assertRedirect(route('admin.tenants.leases.index', $lease->tenant));
+        $this->assertSame('2026-12-15', $lease->refresh()->starts_on->toDateString());
     }
 
     public function test_invalid_dates_and_manually_unavailable_room_are_rejected(): void
