@@ -48,7 +48,9 @@
                             </td>
                             <td class="px-3 text-end ">
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.tenants.leases.edit', [$tenant, $lease]) }}">Edit</a>
+                                @if (Route::has('admin.bills.create'))
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.bills.create', $lease) }}">Buat Tagihan</a>
+                                @endif                                
                             </td>
                         </tr>
                     @empty
