@@ -66,7 +66,7 @@ class AdminDashboardTest extends TestCase
 
     public function test_penghuni_cannot_view_admin_summary(): void
     {
-        $this->actingAs(User::factory()->create(['role' => 'penghuni']));
+        $this->actingAs(User::factory()->has(Tenant::factory())->create(['role' => 'penghuni']));
 
         $this->get(route('admin.dashboard'))->assertForbidden();
         $this->get(route('penghuni.dashboard'))->assertOk()->assertDontSee('Total Penghuni');

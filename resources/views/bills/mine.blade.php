@@ -14,22 +14,27 @@
                 <thead class="table-light">
                     <tr>
                         <th scope="col" class="px-3">Kamar</th>
-                        <th scope="col">Periode</th>
-                        <th scope="col" class="text-end">Jumlah tagihan</th>
-                        <th scope="col" class="pe-3">Status</th>
+                        <th scope="col" class="px-3">Periode</th>
+                        <th scope="col" class="px-3 text-end">Jumlah tagihan</th>
+                        <th scope="col" class="px-3">Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($bills as $bill)
                         <tr>
-                            <th scope="row" class="ps-3">{{ $bill->lease->room->number }}</th>
-                            <td><a href="{{ route('penghuni.bills.show', $bill) }}">{{ $bill->period->locale('id')->translatedFormat('F Y') }}</a></td>
-                            <td class="text-end text-nowrap">Rp {{ number_format($bill->amount, 0, ',', '.') }}</td>
-                            <td class="pe-3">
+                            <th scope="row" class="px-3">{{ $bill->lease->room->number }}</th>
+                            <td class="px-3"><a href="{{ route('penghuni.bills.show', $bill) }}">{{ $bill->period->locale('id')->translatedFormat('F Y') }}</a></td>
+                            <td class="px-3 text-end text-nowrap">Rp {{ number_format($bill->amount, 0, ',', '.') }}</td>
+                            <td class="px-3">
                                 @if ($bill->status === 'lunas')
                                     <span class="badge text-bg-success">Lunas</span>
+                                @elseif ($bill->payment?->confirmed_at)
+                                    <span class="badge text-bg-warning">Belum Lunas</span>
+                                @elseif ($bill->payment)
+                                    <span class="badge text-bg-warning">Menunggu Verifikasi</span>
                                 @else
                                     <span class="badge text-bg-warning">Belum Lunas</span>
+                                    <a class="btn btn-sm btn-outline-primary ms-1" href="{{ route('penghuni.payments.create', $bill) }}">Ajukan pembayaran</a>
                                 @endif
                             </td>
                         </tr>
