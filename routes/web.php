@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\LeaseController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TenantAccountController;
 use App\Http\Controllers\TenantBillController;
@@ -33,9 +34,11 @@ Route::middleware('auth')->group(function (): void {
     Route::prefix('admin/keluhan')->name('admin.complaints.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
         Route::get('/', [ComplaintController::class, 'index'])->name('index');
         Route::get('/{complaint}', [ComplaintController::class, 'show'])->name('show');
+        Route::post('/{complaint}/tindak-lanjut', [ComplaintController::class, 'followup'])->name('followup.store');
         Route::patch('/{complaint}/status', [ComplaintController::class, 'updateStatus'])->name('status.update');
     });
     Route::prefix('admin')->name('admin.')->middleware(EnsureUserRole::class.':admin')->group(function (): void {
+        Route::get('laporan', ReportController::class)->name('reports.index');
         Route::get('pembayaran', [PaymentController::class, 'index'])->name('payments.index');
         Route::get('pembayaran/{payment}', [PaymentController::class, 'show'])->name('payments.show');
         Route::get('pembayaran/{payment}/bukti', [PaymentController::class, 'proof'])->name('payments.proof');

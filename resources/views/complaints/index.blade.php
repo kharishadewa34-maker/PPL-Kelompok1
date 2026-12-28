@@ -10,23 +10,23 @@
             <table class="table table-hover align-middle mb-0" aria-label="Daftar keluhan kos">
                 <thead class="table-light">
                     <tr>
-                        <th scope="col" class="ps-3">Pelapor</th>
-                        <th scope="col" class="w-50">Keluhan</th>
-                        <th scope="col">Tanggal</th>
-                        <th scope="col">Status</th>
-                        <th scope="col" class="text-end pe-3">Aksi</th>
+                        <th scope="col" class="px-3">Pelapor</th>
+                        <th scope="col" class="px-3 w-50">Keluhan</th>
+                        <th scope="col" class="px-3">Tanggal</th>
+                        <th scope="col" class="px-3">Status</th>
+                        <th scope="col" class="px-3 text-end ">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($complaints as $complaint)
                         <tr>
-                            <th scope="row" class="ps-3 fw-semibold">{{ $complaint->reporter->name }}</th>
-                            <td>{{ $complaint->description }}</td>
-                            <td class="text-nowrap">{{ $complaint->created_at?->format('d/m/Y') ?? '–' }}</td>
-                            <td>
+                            <th scope="row" class="px-3 fw-semibold">{{ $complaint->reporter->name }}</th>
+                            <td class="px-3">{{ $complaint->description }}</td>
+                            <td class="px-3 text-nowrap">{{ $complaint->created_at?->format('d/m/Y') ?? '–' }}</td>
+                            <td class="px-3">
                                 @include('complaints.status')
                             </td>
-                            <td class="text-end pe-3">
+                            <td class="px-3 text-end ">
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('admin.complaints.show', $complaint) }}">Detail</a>
                             </td>
                         </tr>

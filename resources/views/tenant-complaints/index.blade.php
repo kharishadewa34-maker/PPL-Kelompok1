@@ -19,19 +19,19 @@
             <table class="table table-hover align-middle mb-0" aria-label="Riwayat keluhan saya">
                 <thead class="table-light">
                     <tr>
-                        <th scope="col" class="ps-3 w-50">Keluhan</th>
-                        <th scope="col">Tanggal</th>
-                        <th scope="col">Status</th>
-                        <th scope="col" class="text-end pe-3">Aksi</th>
+                        <th scope="col" class="px-3 w-50">Keluhan</th>
+                        <th scope="col" class="px-3">Tanggal</th>
+                        <th scope="col" class="px-3">Status</th>
+                        <th scope="col" class="px-3 text-end ">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($complaints as $complaint)
                         <tr>
-                            <td class="ps-3 text-break">{{ Str::limit($complaint->description, 120) }}</td>
-                            <td class="text-nowrap">{{ $complaint->created_at?->format('d/m/Y') ?? '-' }}</td>
-                            <td>@include('complaints.status')</td>
-                            <td class="text-end pe-3">
+                            <td class="px-3 text-break">{{ Str::limit($complaint->description, 120) }}</td>
+                            <td class="px-3 text-nowrap">{{ $complaint->created_at?->format('d/m/Y') ?? '-' }}</td>
+                            <td class="px-3">@include('complaints.status')</td>
+                            <td class="px-3 text-end ">
                                 <a class="btn btn-sm btn-outline-secondary" href="{{ route('penghuni.complaints.show', $complaint) }}">Detail</a>
                             </td>
                         </tr>

@@ -27,7 +27,8 @@ class ComplaintStatusTest extends TestCase
         $this->get($detail)->assertOk()
             ->assertSeeInOrder(['Andi', '13/12/2026', 'Diajukan', 'Keran air bocor.', 'Proses Keluhan']);
 
-        $this->patch($update, ['status' => 'diproses'])->assertRedirect($detail);
+        $this->patch($update, ['status' => 'diproses', 'status_note' => 'Teknisi ditugaskan.'])->assertRedirect($detail);
+        $this->assertDatabaseHas('complaint_followups', ['complaint_id' => $complaint->id, 'note' => 'Teknisi ditugaskan.']);
         $this->get($detail)->assertSeeInOrder(['Diproses', 'Tandai Selesai']);
         $this->get($list)->assertSee('Diproses');
 
@@ -44,7 +45,8 @@ class ComplaintStatusTest extends TestCase
         $update = route('admin.complaints.status.update', $complaint);
 
         $this->patch($update, ['status' => 'unknown'])->assertSessionHasErrors('status');
-        $this->patch($update, ['status' => 'selesai'])->assertSessionHasErrors('status');
+        $this->patch($update, ['status' => 'selesai', 'status_note' => 'Tidak boleh tersimpan.'])->assertSessionHasErrors('status');
+        $this->assertDatabaseMissing('complaint_followups', ['complaint_id' => $complaint->id, 'note' => 'Tidak boleh tersimpan.']);
         $this->assertSame('diajukan', $complaint->refresh()->status);
 
         $this->patch($update, ['status' => 'diproses'])->assertSessionHasNoErrors();
